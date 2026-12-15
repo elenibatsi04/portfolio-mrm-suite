@@ -1,7 +1,6 @@
 # portfolio-mrm-suite
 # Automated Model Risk Management (MRM) & Stress-Testing Suite
 
-[![MRM Governance & Test Suite](https://github.com/elenibatsi04/portfolio-mrm-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/elenibatsi04/portfolio-mrm-suite/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)
 ![DuckDB](https://img.shields.io/badge/database-DuckDB-yellow.svg)
 
@@ -20,6 +19,7 @@ An end-to-end quantitative risk engineering and regulatory model validation pipe
 
 ## System Architecture
 
+```text
 ┌───────────────────────────┐      ┌─────────────────────────────────────┐
 │   External Data Feeds     │      │     DuckDB Point-in-Time Store      │
 │ • Yahoo Finance (OHLCV)   │─────▶│ • prices (append-only versioned)    │
