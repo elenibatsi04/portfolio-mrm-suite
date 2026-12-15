@@ -110,8 +110,9 @@ def run_historical_replay(
 ) -> pd.DataFrame:
     """Evaluate portfolio drawdown, worst day, and annualized vol across historical crises."""
     rows = []
+    idx = pd.to_datetime(port_returns.index)
     for sc in scenarios:
-        sub = port_returns.loc[(port_returns.index >= sc.start) & (port_returns.index <= sc.end)]
+        sub = port_returns.loc[(idx >= pd.Timestamp(sc.start)) & (idx <= pd.Timestamp(sc.end))]
         if sub.empty:
             continue
         cum_curve = np.exp(sub.cumsum())
