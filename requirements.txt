@@ -1,0 +1,17 @@
+# Data Ingestion & Storage
+yfinance>=0.2.40
+pandas-datareader>=0.10.0
+duckdb>=1.0.0
+
+# Numerical, Econometrics & Risk Modeling
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.12.0
+arch>=7.0.0
+
+# Dashboard & Visualization
+streamlit>=1.35.0
+plotly>=5.22.0
+
+# Testing & Governance
+pytest>=8.0.0

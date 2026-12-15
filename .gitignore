@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Local DuckDB database & lock files
+data/*.duckdb
+data/*.duckdb.wal
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
