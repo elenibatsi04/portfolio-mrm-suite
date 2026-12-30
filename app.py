@@ -120,7 +120,8 @@ with tab_perf:
         lo, hi = pd.to_datetime(bounds["lo"]).date(), pd.to_datetime(bounds["hi"]).date()
         window = f3.date_input("Window", (max(lo, hi - timedelta(days=730)), hi), min_value=lo, max_value=hi)
         if isinstance(window, date) or len(window) != 2:
-            st.stop()
+            st.info("Pick an end date to finish the range. Showing the full range for now.")
+            window = (lo, hi)
 
         df = query(db_path, """
             SELECT forecast_date, var_estimate, es_estimate, realized_return, is_breach, run_timestamp
@@ -154,7 +155,7 @@ with tab_perf:
                                      name="Breach", marker=dict(color="#c62828", size=8, symbol="x")))
             fig.update_layout(height=450, yaxis_tickformat=".1%", margin=dict(t=30, b=10),
                               legend=dict(orientation="h", y=1.08))
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
             st.markdown("**Rolling 250-day breach count**")
             roll = df.set_index("forecast_date")["is_breach"].fillna(False).astype(int).rolling(250, min_periods=60).sum()
@@ -164,13 +165,13 @@ with tab_perf:
                 rfig.add_hrect(y0=4.5, y1=9.5, fillcolor=ZONE_COLORS["YELLOW"], opacity=0.12, line_width=0)
                 rfig.add_hrect(y0=9.5, y1=max(12, roll.max() + 2), fillcolor=ZONE_COLORS["RED"], opacity=0.10, line_width=0)
             rfig.update_layout(height=300, margin=dict(t=10, b=10), yaxis_title="Breaches in window")
-            st.plotly_chart(rfig, use_container_width=True)
+            st.plotly_chart(rfig, width="stretch")
             if abs(level - 0.99) > 1e-9:
                 st.caption("Basel traffic-light bands apply to 99% VaR and are only drawn at that level.")
 
             with st.expander("Breach dates"):
                 st.dataframe(breaches[["forecast_date", "realized_return", "var_estimate", "es_estimate"]],
-                             use_container_width=True, hide_index=True)
+                             width="stretch", hide_index=True)
 
 # --------------------------------------------------------------------------- #
 # Audit trail
@@ -187,7 +188,7 @@ with tab_audit:
             view = view[view["model_name"].isin(pick)]
         if only_fail:
             view = view[~view["passed_governance"]]
-        st.dataframe(view, use_container_width=True, hide_index=True)
+        st.dataframe(view, width="stretch", hide_index=True)
         st.download_button("Download CSV", view.to_csv(index=False).encode(), "audit_logs.csv", "text/csv")
 
 # --------------------------------------------------------------------------- #
@@ -210,7 +211,7 @@ with tab_data:
         if (date.today() - newest).days > 5:
             st.warning(f"Latest market date is {newest}, more than 5 days old.")
         st.markdown("**Prices**")
-        st.dataframe(px, use_container_width=True, hide_index=True)
+        st.dataframe(px, width="stretch", hide_index=True)
 
         if table_has_rows(db_path, "macro_indicators"):
             mac = query(db_path, """
@@ -223,5 +224,5 @@ with tab_data:
                 FROM macro_indicators GROUP BY series_id ORDER BY series_id
             """)
             st.markdown("**Macro indicators**")
-            st.dataframe(mac, use_container_width=True, hide_index=True)
+            st.dataframe(mac, width="stretch", hide_index=True)
         st.caption("Revisions are rows stored beyond the first version of a date, kept for point-in-time reproducibility.")
